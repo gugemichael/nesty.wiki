@@ -52,17 +52,21 @@ public class ServiceController {
 
 	// [GET] http://host:port/projects/name/my_project1?owner=nesty
 	@RequestMapping("/name/{projectName}")
-	public ServiceResponse getProjectByName(@PathVariable("projectName") String projectName,
-												@RequestParam(value = "owner", required = false) String owner) {
+	public ServiceResponse getProjectByName(
+                                   @PathVariable("projectName") String projectName,
+                                   @RequestParam(value = "owner", required = false) String owner) 
+        {
 		System.out.println("getProjectByNam() projectName " + projectName + ", owner " + owner);
 		return new ServiceResponse();
 	}
 
 	// [UPDATE] http://host:port/projects/1
 	@RequestMapping(value = "/{projectId}", method = RequestMethod.UPDATE)
-	public ServiceResponse updateProjectNameById(@PathVariable("projectId") Integer projectId,
-													@Body ProjectModel project) {
-		System.out.println("updateProjectNameById projectId " + projectId + ". projectName " + project.getProjectName());
+	public ServiceResponse updateProjectNameById(
+                                   @PathVariable("projectId") Integer projectId,
+                                   @Body ProjectModel project) 
+        {
+		System.out.println("updateProjectNameById projectName " + project.getProjectName());
 		return new ServiceResponse();
 	}
 }
