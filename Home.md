@@ -1,4 +1,4 @@
-* [[performance_detail]]
+* [[Performance Detail]]
 
 ## Performance Detail
 
