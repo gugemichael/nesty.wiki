@@ -2,13 +2,21 @@
 
 4 apache benchmark(ab) clients. conccurency with 128 connections every ab client using -k (keep-alive)
 
-Result:
-    total `190,000+` QPS. latency is below 500ms
+* `Result`
+    
+```
+total `190,000+` QPS. latency is below 500ms
+```
 
-Bottleneck:
-    * gson serialize cpu overhead
-    * Netty writeAndFlush() lock block
-    * Http Header parse (this may fixed in further version)
+* `Bottleneck`
+
+```
+* gson serialize cpu overhead
+
+* Netty writeAndFlush() lock block
+
+* Http Header parse (this may fixed in further version)
+```
 
 CPU & Memory
 
